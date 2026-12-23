@@ -1,0 +1,11 @@
+# 云台相机原始 RTMP 推流参考配置（脚本以环境变量为准，本文件仅作文档/可选渲染）
+# 真正生效的取值由下面默认值或 deploy.sh 渲染的环境变量决定：
+#   SOURCE_RTSP : 相机 RTSP 地址（可见光 stream=1）
+#   TARGET_RTMP : 云端 ZLMediaKit RTMP 发布地址
+#
+# 原始推流（与远端 192.168.168.70 supervisor gimbal_camera_push 一致）：
+#   拉流 -> -an 去音频 -> -vf vflip,scale 上下翻转+缩放 -> libx264 veryfast/zerolatency -> -g 50 -> flv 推 RTMP
+#   不启用 WebRTC、不带音频；默认缩放至 640x360（由脚本 VIDEO_SCALE 控制，置空则不缩放）。
+source_rtsp: "rtsp://__CAMERA_IP__:554/stream=1"
+target_rtmp: "rtmp://__CLOUD_ZLM__:1935/live/H2P2607A0005_visible"
+vf_filter: "vflip,scale=640:360"

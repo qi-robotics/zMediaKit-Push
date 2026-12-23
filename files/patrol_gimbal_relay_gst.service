@@ -1,0 +1,21 @@
+[Unit]
+Description=Patrol gimbal camera RTSP to cloud ZLMediaKit RTMP push (GStreamer NVENC hardware)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__TARGET_USER__
+Environment=SOURCE_RTSP=rtsp://__CAMERA_IP__:554/stream=1
+Environment=TARGET_RTMP=rtmp://__CLOUD_ZLM__:1935/live/__GIMBAL_SN___visible
+Environment=CLOUD_CHECK_S=30
+Environment=CLOUD_GRACE_S=30
+ExecStart=__TARGET_HOME__/nanshan_south/patrol_inspection/zlm/scripts/relay_gimbal_streams_gst.sh run
+WorkingDirectory=__TARGET_HOME__/nanshan_south/patrol_inspection/zlm
+Restart=always
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target

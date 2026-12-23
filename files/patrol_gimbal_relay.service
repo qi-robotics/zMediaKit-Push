@@ -1,0 +1,19 @@
+[Unit]
+Description=Patrol gimbal camera RTSP to cloud ZLMediaKit RTMP push (original, no WebRTC)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__TARGET_USER__
+Environment=SOURCE_RTSP=rtsp://__CAMERA_IP__:554/stream=1
+Environment=TARGET_RTMP=rtmp://__CLOUD_ZLM__:1935/live/__GIMBAL_SN___visible
+ExecStart=__TARGET_HOME__/nanshan_south/start_with_system/patrol/start_relay_gimbal_streams.sh
+WorkingDirectory=__TARGET_HOME__/nanshan_south/patrol_inspection/zlm
+Restart=on-failure
+RestartSec=10
+KillMode=control-group
+TimeoutStopSec=15
+
+[Install]
+WantedBy=multi-user.target
